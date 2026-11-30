@@ -22,11 +22,11 @@ export const Pagination = ({
       pageCount={totalPages}
       forcePage={currentPage - 1}
       onPageChange={({ selected }) => onPageChange(selected + 1)}
-      pageRangeDisplayed={3}
-      marginPagesDisplayed={1}
       previousLabel="‹"
       nextLabel="›"
-      breakLabel="..."
+      pageRangeDisplayed={3}
+      marginPagesDisplayed={0}
+      breakLabel={null}
 
       containerClassName={s.pagination}
       pageClassName={s.pageItem}

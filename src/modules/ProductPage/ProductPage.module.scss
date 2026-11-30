@@ -43,3 +43,37 @@
     margin-bottom: $product-page-count-margin-bottom-tablet;
   }
 }
+
+.catalogControls {
+  @include page-grid;
+
+  margin-bottom: $product-page-controls-gap;
+}
+
+.sortControl {
+  grid-column: span 2;
+  min-width: 0;
+
+  @include on-tablet {
+    grid-column: span 4;
+  }
+}
+
+.perPageControl {
+  grid-column: span 2;
+  min-width: 0;
+
+  @include on-tablet {
+    grid-column: span 3;
+  }
+}
+
+.catalog {
+  display: flex;
+  flex-direction: column;
+  gap: $product-page-pagination-gap-mobile;
+
+  @include on-tablet {
+    gap: $product-page-pagination-gap-tablet;
+  }
+}

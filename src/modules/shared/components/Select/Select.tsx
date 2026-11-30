@@ -38,18 +38,24 @@ export const Select = <T extends string>({
         {label}
       </label>
 
-      <select
-        id={id}
-        className={s.select}
-        value={value}
-        onChange={onChangeHandler}
-      >
-        {options.map(option => (
-          <option key={option.value} value={option.value}>
-            {option.label}
-          </option>
-        ))}
-      </select>
+      <div className={s.field}>
+        <select
+          id={id}
+          className={s.select}
+          value={value}
+          onChange={onChangeHandler}
+        >
+          {options.map(option => (
+            <option key={option.value} value={option.value}>
+              {option.label}
+            </option>
+          ))}
+        </select>
+
+        <svg className={s.icon} aria-hidden="true">
+          <use href={`${import.meta.env.BASE_URL}img/sprite.svg#icon-bottom`} />
+        </svg>
+      </div>
     </div>
   );
 };

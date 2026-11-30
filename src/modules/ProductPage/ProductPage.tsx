@@ -65,27 +65,34 @@ export const ProductPage = () => {
         {!isLoading && !isError && totalCount > 0 && (
           <>
             <p className={s.productCount}>{totalCount} models</p>
+            <div className={s.catalogControls}>
+              <div className={s.sortControl}>
+                <Select<SortBy>
+                  label="Sort by"
+                  options={SORT_OPTIONS}
+                  value={sortBy}
+                  onChange={handleSortChange}
+                />
+              </div>
 
-            <Select<SortBy>
-              label="Sort by"
-              options={SORT_OPTIONS}
-              value={sortBy}
-              onChange={handleSortChange}
-            />
-            <Select<PerPage>
-              label="Items on page"
-              options={PER_PAGE_OPTIONS}
-              value={perPage}
-              onChange={handlePerPageChange}
-            />
+              <div className={s.perPageControl}>
+                <Select<PerPage>
+                  label="Items on page"
+                  options={PER_PAGE_OPTIONS}
+                  value={perPage}
+                  onChange={handlePerPageChange}
+                />
+              </div>
+            </div>
+            <div className={s.catalog}>
+              <ProductsList products={products} />
 
-            <ProductsList products={products} />
-
-            <Pagination
-              currentPage={currentPage}
-              totalPages={totalPages}
-              onPageChange={handlePageChange}
-            />
+              <Pagination
+                currentPage={currentPage}
+                totalPages={totalPages}
+                onPageChange={handlePageChange}
+              />
+            </div>
           </>
         )}
       </section>
