@@ -6,7 +6,7 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import 'swiper/css';
 import 'swiper/css/thumbs';
 
-import s from './ ProductGallery.module.scss';
+import s from './ProductGallery.module.scss';
 
 interface ProductGalleryProps {
   images: string[];
