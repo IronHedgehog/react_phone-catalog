@@ -58,7 +58,7 @@ export const router = createHashRouter([
         ],
       },
 
-      { path: 'favourites', element: <FavouritesPage /> },
+      { path: 'favorites', element: <FavouritesPage /> },
       { path: 'cart', element: <CartPage /> },
       { path: '*', element: <NotFoundPage /> },
     ],

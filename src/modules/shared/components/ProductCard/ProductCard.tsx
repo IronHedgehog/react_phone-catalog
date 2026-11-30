@@ -1,4 +1,5 @@
 import { Product } from '@shared/types';
+import { Link } from 'react-router-dom';
 import s from './ProductCard.module.scss';
 interface ProductCardProps {
   product: Product;
@@ -9,12 +10,28 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   product,
   showDiscount,
 }) => {
-  const { image, name, fullPrice, price, screen, capacity, ram } = product;
+  const {
+    image,
+    name,
+    fullPrice,
+    price,
+    screen,
+    capacity,
+    ram,
+    itemId,
+    category,
+  } = product;
+
+  const productUrl = `/${category}/${itemId}`;
 
   return (
     <article className={s.productCard}>
-      <img src={image} alt={name} className={s.productImage} loading="lazy" />
-      <p className={s.productName}>{name}</p>
+      <Link to={productUrl} className={s.imageLink}>
+        <img src={image} alt={name} className={s.productImage} loading="lazy" />
+      </Link>
+      <Link to={productUrl}>
+        <p className={s.productName}>{name}</p>
+      </Link>
       <div className={s.prices}>
         {showDiscount ? (
           <>

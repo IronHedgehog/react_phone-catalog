@@ -1,0 +1,55 @@
+/* stylelint-disable selector-pseudo-class-no-unknown */
+.gallery {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+
+  @include on-tablet {
+    flex-direction: row-reverse;
+  }
+}
+
+.mainSlider {
+  width: 100%;
+  min-width: 0;
+}
+
+.mainSlide {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mainImage {
+  display: block;
+  width: 288px;
+  height: 288px;
+  object-fit: contain;
+}
+
+.thumbsSlider {
+  width: 100%;
+  min-width: 0;
+}
+
+.thumbSlide {
+  cursor: pointer;
+  border: 1px solid var(--elements);
+  transition: border-color $transition-speed $transition-func;
+
+  &:hover {
+    border-color: var(--text-secondary);
+  }
+
+  &:global(.swiper-slide-thumb-active) {
+    border-color: var(--text-primary);
+  }
+}
+
+.thumbImage {
+  display: block;
+  width: 51px;
+  height: 49px;
+  object-fit: contain;
+}
+/* stylelint-enable selector-pseudo-class-no-unknown */

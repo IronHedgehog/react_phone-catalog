@@ -4,7 +4,7 @@ import { NavLink } from 'react-router-dom';
 import styles from './HeaderActions.module.scss';
 
 const actions = [
-  { to: '/favourites', label: 'Favorites', icon: 'heart' },
+  { to: '/favorites', label: 'Favorites', icon: 'heart' },
   { to: '/cart', label: 'Shopping Cart', icon: 'cart' },
 ];
 
