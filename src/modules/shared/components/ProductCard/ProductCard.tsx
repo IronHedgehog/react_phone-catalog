@@ -1,6 +1,10 @@
 import { Product } from '@shared/types';
 import { Link } from 'react-router-dom';
 import s from './ProductCard.module.scss';
+
+import { ProductActions } from '@shared/components/ProductActions';
+import { ProductPrice } from '@shared/components/ProductPrice';
+import { ProductSpecs } from '@shared/components/ProductSpecs';
 interface ProductCardProps {
   product: Product;
   showDiscount?: boolean;
@@ -33,42 +37,23 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         <p className={s.productName}>{name}</p>
       </Link>
       <div className={s.prices}>
-        {showDiscount ? (
-          <>
-            <p className={s.price}>${price}</p>
-            <p className={`${s.fullPrice} ${s.through}`}>${fullPrice}</p>
-          </>
-        ) : (
-          <p className={s.fullPrice}>${fullPrice}</p>
-        )}
+        <ProductPrice
+          price={price}
+          fullPrice={fullPrice}
+          showDiscount={showDiscount}
+        />
       </div>
-      <ul className={s.productSpecs}>
-        <li className={s.productSpec}>
-          <p className={s.productSpecText}>Screen:</p>
-          <p className={s.productSpecValue}>{screen}</p>
-        </li>
-        <li className={s.productSpec}>
-          <p className={s.productSpecText}>Capacity:</p>
-          <p className={s.productSpecValue}>{capacity}</p>
-        </li>
-        <li className={s.productSpec}>
-          <p className={s.productSpecText}>RAM:</p>
-          <p className={s.productSpecValue}>{ram}</p>
-        </li>
-      </ul>
+      <div className={s.productSpecs}>
+        <ProductSpecs
+          specs={[
+            { label: 'Screen:', value: screen },
+            { label: 'Capacity:', value: capacity },
+            { label: 'RAM:', value: ram },
+          ]}
+        />
+      </div>
       <div className={s.productCardButtons}>
-        <button className={s.addToCart}>Add to cart</button>
-        <button
-          type="button"
-          className={s.iconHeart}
-          aria-label="Add to favorites"
-        >
-          <svg className={s.heartIcon} aria-hidden="true">
-            <use
-              href={`${import.meta.env.BASE_URL}img/sprite.svg#icon-heart`}
-            />
-          </svg>
-        </button>
+        <ProductActions product={product} />
       </div>
     </article>
   );

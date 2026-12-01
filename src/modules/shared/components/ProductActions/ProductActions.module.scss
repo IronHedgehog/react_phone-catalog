@@ -1,0 +1,51 @@
+.actions {
+  display: flex;
+  gap: $product-card-gap;
+  width: 100%;
+}
+
+.addToCart {
+  cursor: pointer;
+
+  flex: 1;
+
+  height: $product-card-button-height;
+
+  font-size: $product-card-button-font-size;
+  font-weight: $product-card-button-font-weight;
+  line-height: $product-card-button-line-height;
+  color: var(--text-primary);
+  text-align: center;
+
+  background: var(--accent-color);
+}
+
+.addedToCart {
+  cursor: default;
+  background-color: var(--surface2);
+}
+
+.iconHeart {
+  cursor: pointer;
+
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+
+  width: $product-card-favorite-button-size;
+  height: $product-card-button-height;
+
+  color: var(--text-primary);
+
+  background-color: var(--surface2);
+}
+
+.isFavorite {
+  color: #eb5757;
+}
+
+.heartIcon {
+  width: $product-card-heart-icon-size;
+  height: $product-card-heart-icon-size;
+  fill: currentColor;
+}

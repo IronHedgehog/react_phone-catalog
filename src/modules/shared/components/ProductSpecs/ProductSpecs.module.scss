@@ -1,0 +1,27 @@
+.specs {
+  display: flex;
+  flex-direction: column;
+  gap: $product-card-gap;
+  margin: 0;
+}
+
+.spec {
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+
+  font-size: $product-card-spec-font-size;
+  font-weight: $product-card-spec-font-weight;
+  line-height: $product-card-spec-line-height;
+  color: var(--text-secondary);
+}
+
+.label {
+  margin: 0;
+}
+
+.value {
+  margin: 0;
+  color: var(--text-primary);
+  text-align: right;
+}
