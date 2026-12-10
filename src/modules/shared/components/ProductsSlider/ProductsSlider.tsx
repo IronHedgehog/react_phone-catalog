@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useId, useRef, useState } from 'react';
 
 import type { Swiper as SwiperType } from 'swiper';
 import 'swiper/css';
@@ -6,7 +6,6 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 
 import type { Product } from '@shared/types';
 import { ProductCard } from '../ProductCard';
-
 import styles from './ProductsSlider.module.scss';
 
 interface ProductsSliderProps {
@@ -25,19 +24,25 @@ export const ProductsSlider: React.FC<ProductsSliderProps> = ({
     isEnd: false,
   });
 
+  const SLIDES_GAP = 16;
+
+  const titleId = useId();
+
   const swiperRef = useRef<SwiperType | null>(null);
 
   const updateNavigation = (swiper: SwiperType) => {
     setNavigation({
-      isBeginning: swiper.isBeginning,
-      isEnd: swiper.isEnd,
+      isBeginning: swiper.isLocked || swiper.isBeginning,
+      isEnd: swiper.isLocked || swiper.isEnd,
     });
   };
 
   return (
-    <div className={styles.productsSlider}>
+    <section className={styles.productsSlider} aria-labelledby={titleId}>
       <div className={styles.header}>
-        <h2 className={styles.title}>{title}</h2>
+        <h2 id={titleId} className={styles.title}>
+          {title}
+        </h2>
 
         <div className={styles.navigation}>
           <button
@@ -72,13 +77,19 @@ export const ProductsSlider: React.FC<ProductsSliderProps> = ({
 
       <Swiper
         slidesPerView="auto"
-        spaceBetween={16}
+        spaceBetween={SLIDES_GAP}
+        watchOverflow
         className={styles.slider}
         onSwiper={swiper => {
           swiperRef.current = swiper;
           updateNavigation(swiper);
         }}
         onSlideChange={updateNavigation}
+        onReachBeginning={updateNavigation}
+        onReachEnd={updateNavigation}
+        onFromEdge={updateNavigation}
+        onLock={updateNavigation}
+        onUnlock={updateNavigation}
         onResize={updateNavigation}
         onUpdate={updateNavigation}
       >
@@ -88,6 +99,6 @@ export const ProductsSlider: React.FC<ProductsSliderProps> = ({
           </SwiperSlide>
         ))}
       </Swiper>
-    </div>
+    </section>
   );
 };

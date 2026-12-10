@@ -1,3 +1,5 @@
+import cn from 'classnames';
+
 import s from './ProductSpecs.module.scss';
 
 interface ProductSpec {
@@ -7,10 +9,18 @@ interface ProductSpec {
 
 interface ProductSpecsProps {
   specs: ProductSpec[];
+  variant?: 'compact' | 'full';
 }
 
-export const ProductSpecs = ({ specs }: ProductSpecsProps) => (
-  <dl className={s.specs}>
+export const ProductSpecs = ({
+  specs,
+  variant = 'compact',
+}: ProductSpecsProps) => (
+  <dl
+    className={cn(s.specs, {
+      [s.full]: variant === 'full',
+    })}
+  >
     {specs.map(({ label, value }) => (
       <div key={label} className={s.spec}>
         <dt className={s.label}>{label}</dt>

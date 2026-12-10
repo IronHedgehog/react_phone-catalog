@@ -8,6 +8,10 @@ import 'swiper/css/thumbs';
 
 import s from './ProductGallery.module.scss';
 
+const TABLET_BREAKPOINT = 640;
+const THUMBS_PER_VIEW = 5;
+const THUMBS_GAP = 8;
+
 interface ProductGalleryProps {
   images: string[];
   productName: string;
@@ -40,30 +44,35 @@ export const ProductGallery = ({
         ))}
       </Swiper>
 
-      <Swiper
-        className={s.thumbsSlider}
-        modules={[Thumbs]}
-        onSwiper={setThumbsSwiper}
-        watchSlidesProgress
-        slidesPerView={5}
-        centerInsufficientSlides
-        spaceBetween={8}
-        breakpoints={{
-          640: {
-            direction: 'vertical',
-          },
-        }}
-      >
-        {images.map(image => (
-          <SwiperSlide key={image} className={s.thumbSlide}>
-            <img
-              className={s.thumbImage}
-              src={`${import.meta.env.BASE_URL}${image}`}
-              alt=""
-            />
-          </SwiperSlide>
-        ))}
-      </Swiper>
+      <div className={s.thumbs}>
+        <Swiper
+          className={s.thumbsSlider}
+          modules={[Thumbs]}
+          onSwiper={setThumbsSwiper}
+          watchSlidesProgress
+          direction="horizontal"
+          slidesPerView={THUMBS_PER_VIEW}
+          centerInsufficientSlides
+          spaceBetween={THUMBS_GAP}
+          breakpoints={{
+            [TABLET_BREAKPOINT]: {
+              direction: 'vertical',
+              slidesPerView: 'auto',
+              centerInsufficientSlides: false,
+            },
+          }}
+        >
+          {images.map(image => (
+            <SwiperSlide key={image} className={s.thumbSlide}>
+              <img
+                className={s.thumbImage}
+                src={`${import.meta.env.BASE_URL}${image}`}
+                alt=""
+              />
+            </SwiperSlide>
+          ))}
+        </Swiper>
+      </div>
     </div>
   );
 };

@@ -1,10 +1,19 @@
 :root {
+  /* Backgrounds */
   --bg-color: #fff;
+
+  /* Typography */
   --text-primary: #121212;
+
+  /* Borders */
   --border-color: #e2e8f0;
+
+  /* Slider */
   --slider-arrow-bg: var(--border-color);
   --slider-bullet-inactive: var(--border-color);
   --slider-bullet-active: var(--text-primary);
+
+  /* Font */
   --font-family:
     Mont, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica,
     Arial, sans-serif;
@@ -15,21 +24,37 @@
 }
 
 [data-theme='dark'] {
-  --bg-color: #0f1121;
-  --bg-product-card-color: #161827;
-  --text-primary: #f1f2f9;
+  /* UI Kit — Neutral palette */
   --text-secondary: #75767f;
-  --elements: #3b3e4a;
-  --surface1: #161827;
-  --surface2: #323542;
   --gray-icons: #4a4d58;
+  --elements: #3b3e4a;
+  --surface2: #323542;
+  --surface1: #161827;
+  --bg-color: #0f1121;
+  --text-primary: #f1f2f9;
+
+  /* UI Kit — Colors */
   --accent-color: #905bff;
-  --border-color: #3b3e4a;
-  --icon-header-color: #4a4d58;
-  --mobile-menu-link-color: #75767f;
-  --slider-arrow-bg: #3b3e4a;
-  --slider-bullet-inactive: #3b3e4a;
-  --slider-bullet-active: #f1f2f9;
+  --green: #27ae60;
+  --red: #eb5757;
+
+  /* Interactive states */
+  --accent-hover-color: #a278ff;
+
+  /* Component backgrounds */
+  --bg-product-card-color: var(--surface1);
+
+  /* Borders */
+  --border-color: var(--elements);
+
+  /* Header */
+  --icon-header-color: var(--gray-icons);
+  --mobile-menu-link-color: var(--text-secondary);
+
+  /* Slider */
+  --slider-arrow-bg: var(--elements);
+  --slider-bullet-inactive: var(--elements);
+  --slider-bullet-active: var(--text-primary);
 }
 
 body {

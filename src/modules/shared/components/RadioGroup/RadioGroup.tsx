@@ -1,5 +1,8 @@
+import classNames from 'classnames';
 import type { ReactNode } from 'react';
 import { useId } from 'react';
+
+import s from './RadioGroup.module.scss';
 
 interface RadioGroupProps {
   legend: string;
@@ -7,6 +10,7 @@ interface RadioGroupProps {
   value: string;
   onChange: (value: string) => void;
   renderOption?: (option: string) => ReactNode;
+  variant?: 'text' | 'swatch';
 }
 
 export const RadioGroup = ({
@@ -15,25 +19,34 @@ export const RadioGroup = ({
   value,
   onChange,
   renderOption,
+  variant = 'text',
 }: RadioGroupProps) => {
   const groupId = useId();
 
   return (
-    <fieldset>
-      <legend>{legend}</legend>
+    <fieldset className={s.group}>
+      <legend className={s.legend}>{legend}</legend>
 
-      <div>
+      <div className={s.options}>
         {options.map(option => (
-          <label key={option}>
+          <label key={option} className={s.label} title={option}>
             <input
+              className={s.input}
               type="radio"
               name={groupId}
               value={option}
               checked={value === option}
+              aria-label={option}
               onChange={() => onChange(option)}
             />
 
-            <span>{renderOption ? renderOption(option) : option}</span>
+            <span
+              className={classNames(s.option, {
+                [s.swatch]: variant === 'swatch',
+              })}
+            >
+              {renderOption ? renderOption(option) : option}
+            </span>
           </label>
         ))}
       </div>

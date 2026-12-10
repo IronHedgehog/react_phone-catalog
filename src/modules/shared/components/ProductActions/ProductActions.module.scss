@@ -1,7 +1,14 @@
 .actions {
+  --action-size: #{$product-actions-size-card};
+
   display: flex;
-  gap: $product-card-gap;
+  gap: $product-actions-gap;
   width: 100%;
+  min-width: 0;
+}
+
+.details {
+  --action-size: #{$product-actions-size-details};
 }
 
 .addToCart {
@@ -9,20 +16,20 @@
 
   flex: 1;
 
-  height: $product-card-button-height;
+  min-width: 0;
+  height: var(--action-size);
+  padding: 0;
+  border: 0;
 
-  font-size: $product-card-button-font-size;
-  font-weight: $product-card-button-font-weight;
-  line-height: $product-card-button-line-height;
+  font-size: $product-actions-font-size;
+  font-weight: $product-actions-font-weight;
+  line-height: $product-actions-line-height;
   color: var(--text-primary);
   text-align: center;
 
-  background: var(--accent-color);
-}
+  background-color: var(--accent-color);
 
-.addedToCart {
-  cursor: default;
-  background-color: var(--surface2);
+  transition: background-color $transition-speed $transition-func;
 }
 
 .iconHeart {
@@ -32,20 +39,54 @@
   flex-shrink: 0;
   place-items: center;
 
-  width: $product-card-favorite-button-size;
-  height: $product-card-button-height;
+  width: var(--action-size);
+  height: var(--action-size);
+  padding: 0;
+  border: $product-actions-border-width solid var(--elements);
 
   color: var(--text-primary);
 
   background-color: var(--surface2);
-}
 
-.isFavorite {
-  color: #eb5757;
+  transition:
+    background-color $transition-speed $transition-func,
+    border-color $transition-speed $transition-func,
+    color $transition-speed $transition-func;
 }
 
 .heartIcon {
-  width: $product-card-heart-icon-size;
-  height: $product-card-heart-icon-size;
+  width: $product-actions-icon-size;
+  height: $product-actions-icon-size;
   fill: currentColor;
+}
+
+/* Selected state */
+
+.isFavorite {
+  color: var(--red);
+}
+
+/* Disabled state */
+
+.addToCart:disabled {
+  cursor: default;
+  background-color: var(--surface2);
+}
+
+/* Focus states */
+
+.addToCart:focus-visible,
+.iconHeart:focus-visible {
+  outline: $product-actions-focus-width solid var(--accent-color);
+  outline-offset: $product-actions-focus-offset;
+}
+
+/* Hover states */
+
+.iconHeart:hover {
+  border-color: var(--text-primary);
+}
+
+.addToCart:not(:disabled):hover {
+  background-color: var(--accent-hover-color);
 }

@@ -5,13 +5,18 @@ import { selectFavoritesItems } from '@store/selectors/favoritesSelectors';
 import { addToCart } from '@store/slices/cartSlice';
 import { toggleFavorite } from '@store/slices/favoritesSlice';
 import cn from 'classnames';
+
 import s from './ProductActions.module.scss';
 
 interface ProductActionsProps {
   product: Product;
+  variant?: 'card' | 'details';
 }
 
-export const ProductActions = ({ product }: ProductActionsProps) => {
+export const ProductActions = ({
+  product,
+  variant = 'card',
+}: ProductActionsProps) => {
   const dispatch = useAppDispatch();
 
   const isInCart = useAppSelector(state =>
@@ -33,12 +38,14 @@ export const ProductActions = ({ product }: ProductActionsProps) => {
   };
 
   return (
-    <div className={s.actions}>
+    <div
+      className={cn(s.actions, {
+        [s.details]: variant === 'details',
+      })}
+    >
       <button
         type="button"
-        className={cn(s.addToCart, {
-          [s.addedToCart]: isInCart,
-        })}
+        className={s.addToCart}
         onClick={handleAddToCart}
         disabled={isInCart}
       >

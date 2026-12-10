@@ -13,15 +13,9 @@
 }
 
 .title {
-  font-size: $section-title-font-size;
-  font-weight: $section-title-font-weight;
-  line-height: $section-title-line-height;
-  color: var(--text-primary);
+  @include section-title;
 
-  @include on-tablet {
-    font-size: $section-title-font-size-desktop;
-    line-height: $section-title-line-height-desktop;
-  }
+  min-width: 0;
 }
 
 .navigation {
@@ -39,17 +33,31 @@
   width: $products-slider-navigation-button-size;
   height: $products-slider-navigation-button-size;
   padding: 0;
-  border: 0;
+  border: $products-slider-navigation-border-width solid transparent;
 
   color: var(--text-primary);
 
   background-color: var(--surface2);
 
+  transition:
+    border-color $transition-speed $transition-func,
+    background-color $transition-speed $transition-func,
+    color $transition-speed $transition-func;
+
   &:disabled {
     cursor: not-allowed;
-    border: $products-slider-navigation-border-width solid var(--elements);
+    border-color: var(--elements);
     color: var(--text-secondary);
     background-color: transparent;
+  }
+
+  &:focus-visible {
+    outline: $products-slider-navigation-focus-width solid var(--accent-color);
+    outline-offset: $products-slider-navigation-focus-offset;
+  }
+
+  &:not(:disabled):hover {
+    border-color: var(--text-primary);
   }
 }
 
@@ -61,9 +69,10 @@
 
 .slider {
   width: 100%;
+  min-width: 0;
 }
 
-.slide {
+.slider .slide {
   width: $product-card-width-mobile;
   height: auto;
 

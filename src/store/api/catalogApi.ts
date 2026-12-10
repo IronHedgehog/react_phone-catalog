@@ -21,20 +21,8 @@ export const catalogApi = createApi({
         response.filter(product => product.category === arg),
     }),
 
-    getProductDetails: builder.query<ProductDetails[], ProductRequestArgs>({
-      query: arg => `${arg.category}.json`,
-
-      transformResponse: (response: ProductDetails[], _meta, arg) => {
-        const product = response.find(item => item.id === arg.itemId);
-
-        if (!product) {
-          return [];
-        }
-
-        return response.filter(
-          item => item.namespaceId === product.namespaceId,
-        );
-      },
+    getProductDetails: builder.query<ProductDetails[], Category>({
+      query: category => `${category}.json`,
     }),
   }),
 });

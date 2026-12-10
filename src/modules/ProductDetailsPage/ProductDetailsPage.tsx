@@ -1,52 +1,33 @@
-import { skipToken } from '@reduxjs/toolkit/query';
-import { Loader } from '@shared/components';
-import { Breadcrumbs } from '@shared/components/Breadcrumbs';
-import { Container } from '@shared/components/Container';
-import { ProductActions } from '@shared/components/ProductActions';
-import { ProductPrice } from '@shared/components/ProductPrice';
-import { ProductSpecs } from '@shared/components/ProductSpecs';
-import { isValidCategory } from '@shared/constants/categories';
 import {
-  useGetProductDetailsQuery,
-  useGetProductsQuery,
-} from '@store/api/catalogApi';
-import { useLocation, useNavigate, useParams } from 'react-router-dom';
-import { CapacitySelector } from './components/CapacitySelector';
-import { ColorSelector } from './components/ColorSelector';
+  BackButton,
+  Breadcrumbs,
+  Container,
+  Loader,
+  ProductsSlider,
+} from '@shared/components';
+
+import { ProductAbout } from './components/ProductAbout';
 import { ProductGallery } from './components/ProductGallery/ProductGallery';
+import { ProductPurchasePanel } from './components/ProductPurchasePanel';
+import { ProductTechSpecs } from './components/ProductTechSpecs';
+import { useProductDetails } from './hooks';
+
+import s from './ProductDetailsPage.module.scss';
 
 export const ProductDetailsPage = () => {
-  const { productId } = useParams();
-  const { pathname } = useLocation();
-  const navigate = useNavigate();
-
-  const category = pathname.split('/')[1];
-
   const {
-    currentData: variants,
+    category,
+    product,
+    catalogProduct,
+    suggestedProducts,
     isLoading,
-    isFetching,
     isError,
     refetch,
-  } = useGetProductDetailsQuery(
-    isValidCategory(category) && productId
-      ? { category, itemId: productId }
-      : skipToken,
-  );
+    handleBack,
+    handleVariantChange,
+  } = useProductDetails();
 
-  const { data: products } = useGetProductsQuery();
-
-  const catalogProduct = products?.find(
-    item => item.itemId === productId && item.category === category,
-  );
-
-  const product = variants?.find(item => item.id === productId);
-
-  const handleBack = () => {
-    navigate(-1);
-  };
-
-  if (isLoading || (isFetching && !variants)) {
+  if (isLoading) {
     return <Loader />;
   }
 
@@ -66,73 +47,67 @@ export const ProductDetailsPage = () => {
     return <p>Product was not found</p>;
   }
 
-  const handleVariantChange = (color: string, capacity: string) => {
-    const nextProduct = variants?.find(
-      item => item.color === color && item.capacity === capacity,
-    );
-
-    if (!nextProduct || nextProduct.id === product.id) {
-      return;
-    }
-
-    navigate(`/${category}/${nextProduct.id}`, {
-      replace: true,
-    });
-  };
-
   return (
-    <Container>
-      <Breadcrumbs
-        items={[
-          {
-            label: category,
-            href: `/${category}`,
-          },
-          {
-            label: product.name,
-          },
-        ]}
-      />
+    <Container className={s.page}>
+      <div className={s.breadcrumbs}>
+        <Breadcrumbs
+          items={[
+            { label: category, href: `/${category}` },
+            { label: product.name },
+          ]}
+        />
+      </div>
 
-      <button type="button" onClick={handleBack}>
-        BACK
-      </button>
+      <div className={s.backButton}>
+        <BackButton onClick={handleBack} />
+      </div>
 
-      <h1>{product.name}</h1>
+      <article aria-labelledby="product-title">
+        <h1 id="product-title" className={s.title}>
+          {product.name}
+        </h1>
 
-      <ProductGallery
-        key={product.id}
-        images={product.images}
-        productName={product.name}
-      />
+        <div className={s.product}>
+          <section className={s.gallery} aria-label="Product gallery">
+            <ProductGallery
+              key={product.id}
+              images={product.images}
+              productName={product.name}
+            />
+          </section>
 
-      <ColorSelector
-        colors={product.colorsAvailable}
-        selectedColor={product.color}
-        onColorChange={color => handleVariantChange(color, product.capacity)}
-      />
+          <section
+            className={s.details}
+            aria-label="Product configuration and purchase"
+          >
+            <ProductPurchasePanel
+              product={product}
+              catalogProduct={catalogProduct}
+              onVariantChange={handleVariantChange}
+            />
+          </section>
+        </div>
 
-      <CapacitySelector
-        capacities={product.capacityAvailable}
-        selectedCapacity={product.capacity}
-        onCapacityChange={capacity =>
-          handleVariantChange(product.color, capacity)
-        }
-      />
-      <ProductPrice
-        price={product.priceDiscount}
-        fullPrice={product.priceRegular}
-        showDiscount={product.priceDiscount < product.priceRegular}
-      />
-      {catalogProduct && <ProductActions product={catalogProduct} />}
-      <ProductSpecs
-        specs={[
-          { label: 'Screen', value: product.screen },
-          { label: 'Resolution', value: product.resolution },
-          { label: 'Processor', value: product.processor },
-          { label: 'RAM', value: product.ram },
-        ]}
-      />
+        <div className={s.information}>
+          <div className={s.about}>
+            <ProductAbout description={product.description} />
+          </div>
+
+          <div className={s.techSpecs}>
+            <ProductTechSpecs product={product} />
+          </div>
+        </div>
+      </article>
+
+      {suggestedProducts.length > 0 && (
+        <div className={s.recommendations}>
+          <ProductsSlider
+            title="You may also like"
+            products={suggestedProducts}
+            showDiscount
+          />
+        </div>
+      )}
     </Container>
   );
 };

@@ -16,5 +16,6 @@ export const CapacitySelector = ({
     options={capacities}
     value={selectedCapacity}
     onChange={onCapacityChange}
+    variant="text"
   />
 );
