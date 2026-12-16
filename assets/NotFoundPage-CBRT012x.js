@@ -1,0 +1,1 @@
+import{j as o}from"./index-Dnz4SfY_.js";import{N as t}from"./NotFoundState-DUbP-e-W.js";const a=()=>o.jsx(t,{title:"Page not found",image:"img/page-not-found.png",linkTo:"/",linkLabel:"Back to Home"});export{a as NotFoundPage};
