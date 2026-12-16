@@ -1,0 +1,1 @@
+import{j as t,o as i}from"./index-HO7w8ZXs.js";import{c}from"./ProductCard-BdDnJ_mq.js";const a="ProductsList-module__productsList_WtK4g",d={productsList:a},u=({products:o,className:r})=>t.jsx("div",{className:i(d.productsList,r),children:o.map(s=>t.jsx(c,{product:s,showDiscount:s.fullPrice>s.price},s.id))});export{u as P};
