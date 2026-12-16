@@ -1,1 +1,0 @@
-import{j as o}from"./index-Bha8ukDy.js";import{N as t}from"./NotFoundState-w5_hueDL.js";const a=()=>o.jsx(t,{title:"Page not found",image:"img/page-not-found.png",linkTo:"/",linkLabel:"Back to Home"});export{a as NotFoundPage};
